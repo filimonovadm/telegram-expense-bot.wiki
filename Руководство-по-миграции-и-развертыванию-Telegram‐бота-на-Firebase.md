@@ -1,3 +1,5 @@
+# Руководство по миграции и развертыванию Telegram-бота на Firebase
+
 Это руководство описывает процесс переноса Telegram-бота, написанного на Python, с локального хостинга (режим `polling`, база данных SQLite) на бессерверную архитектуру (serverless) в облаке Google Cloud с использованием Firebase.
 
 **Итоговая архитектура:**
@@ -112,10 +114,9 @@ python-dotenv # Для локального анализа кода
   ```json
   "runtime": "python312"
   ```
-- **Проблема `urllib3`:** Конфликт версий `urllib3` между `telegram-bot` и `firebase-admin`. Решение — жестко закрепить версию в `functions/requirements.txt`:
-  ```
+- **Проблема `urllib3`:** Конфликт версий `urllib3` между `telegram-bot` и `firebase-admin`. Решение — жестко закрепить версию в `functions/requirements.txt`: 
 urllib3<2.0
-  ```
+  
 - **Проблема `dotenv`:** Инструмент `firebase deploy` выполняет код перед загрузкой, поэтому ему нужны все импортируемые зависимости, даже те, что не используются в облаке. Убедитесь, что `python-dotenv` есть в `functions/requirements.txt`.
 
 После каждого изменения `requirements.txt` или `firebase.json` **важно пересоздавать и переустанавливать виртуальное окружение** в папке `functions`:
